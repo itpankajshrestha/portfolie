@@ -244,6 +244,13 @@
             if (button) button.disabled = true;
             setStatus('contact.sending', 'pending');
 
+            // Gmail subject: "Portfolie: new message from <visitor's name>"
+            var subject = form.querySelector('input[name="subject"]');
+            var name = form.querySelector('input[name="name"]');
+            if (subject && name && name.value.trim()) {
+                subject.value = 'Portfolie: new message from ' + name.value.trim();
+            }
+
             fetch(form.action, {
                 method: 'POST',
                 body: new FormData(form),
