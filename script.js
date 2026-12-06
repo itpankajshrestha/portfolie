@@ -219,7 +219,7 @@
         });
     });
 
-    /* ---------- Contact form (Formspree, without leaving the page) ---------- */
+    /* ---------- Contact form (Web3Forms -> Gmail, without leaving the page) ---------- */
 
     var form = document.querySelector('[data-contact-form]');
     var statusEl = form && form.querySelector('[data-form-status]');
@@ -249,10 +249,17 @@
                 body: new FormData(form),
                 headers: { Accept: 'application/json' }
             }).then(function (response) {
-                if (!response.ok) throw new Error('HTTP ' + response.status);
+                // Web3Forms answers {"success": true|false, "message": "..."}.
+                return response.json().catch(function () { return {}; }).then(function (data) {
+                    if (!response.ok || data.success === false) {
+                        throw new Error(data.message || 'HTTP ' + response.status);
+                    }
+                });
+            }).then(function () {
                 form.reset();
                 setStatus('contact.success', 'success');
-            }).catch(function () {
+            }).catch(function (error) {
+                if (window.console) console.warn('[contact form]', error.message);
                 setStatus('contact.error', 'error');
             }).then(function () {
                 if (button) button.disabled = false;

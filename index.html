@@ -40,9 +40,9 @@
         })();
     </script>
     <!-- Bump ?v= whenever these files change, so browsers never mix an old file with a new page. -->
-    <link rel="stylesheet" href="styles.css?v=8">
-    <script src="translations.js?v=8" defer></script>
-    <script src="script.js?v=8" defer></script>
+    <link rel="stylesheet" href="styles.css?v=9">
+    <script src="translations.js?v=9" defer></script>
+    <script src="script.js?v=9" defer></script>
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -103,8 +103,8 @@
             <div class="tile tile-intro">
                 <div class="intro-top">
                     <picture>
-                        <source srcset="assets/pankaj-avatar.webp?v=8" type="image/webp">
-                        <img class="avatar" src="assets/pankaj-avatar.png?v=8" width="64" height="64" alt="Portrait of Pankaj Shrestha" data-i18n-attr="alt:hero.photoAlt">
+                        <source srcset="assets/pankaj-avatar.webp?v=9" type="image/webp">
+                        <img class="avatar" src="assets/pankaj-avatar.png?v=9" width="64" height="64" alt="Portrait of Pankaj Shrestha" data-i18n-attr="alt:hero.photoAlt">
                     </picture>
                     <p class="eyebrow" data-i18n="hero.eyebrow">Computer Engineering · OT Security · Cologne</p>
                 </div>
@@ -627,8 +627,11 @@
                     </ul>
                 </div>
 
-                <form class="tile span-2 contact-form" action="https://formspree.io/f/mjkbvnqn" method="post" data-contact-form>
-                    <input type="hidden" name="_subject" value="New message from your portfolio">
+                <form class="tile span-2 contact-form" action="https://api.web3forms.com/submit" method="post" data-contact-form>
+                    <!-- Web3Forms delivers each message to Pankaj's Gmail. This access key is public by design. -->
+                    <input type="hidden" name="access_key" value="063b0271-8dd8-4381-a0ab-3fd4a850f2e2">
+                    <input type="hidden" name="subject" value="New message from your portfolio">
+                    <input type="hidden" name="from_name" value="Portfolio website">
                     <div class="field">
                         <label for="name"><span data-i18n="contact.name">Name</span> <span class="req" aria-hidden="true">*</span></label>
                         <input type="text" id="name" name="name" autocomplete="name" required placeholder="Your name" data-i18n-attr="placeholder:contact.namePlaceholder">
@@ -642,8 +645,8 @@
                         <textarea id="message" name="message" rows="5" required placeholder="What would you like to talk about?" data-i18n-attr="placeholder:contact.messagePlaceholder"></textarea>
                     </div>
                     <div class="hp" aria-hidden="true">
-                        <label for="gotcha">Leave this field empty</label>
-                        <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+                        <label for="botcheck">Leave this box unticked</label>
+                        <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off">
                     </div>
                     <div class="form-footer">
                         <button class="btn btn-primary" type="submit">
