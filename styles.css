@@ -2,54 +2,59 @@
    Tokens — light by default, dark from the system setting or the toggle.
    ========================================================================== */
 
-/* "Paper": old yellowed paper with navy ink (default when the system is light).
-   "Midnight": deep navy blue with amber (default when the system is dark). */
+/* Two flat colours, no gradients: modern beige, and its opposite, navy.
+   Surfaces are "liquid glass": translucent layers with a bright top edge.
+   Beige is used when the system is light, navy when it is dark; the toggle overrides. */
 :root {
     color-scheme: light;
-    --bg: #efe4c6;
-    --surface: #f8f0dc;
-    --surface-2: #ebdeba;
-    --text: #1b2a4a;
-    --muted: #5e5848;
-    --border: #d8c798;
-    --line: #b9a26a;
-    --accent: #1f4e8c;
-    --on-accent: #f8f0dc;
-    --accent-soft: rgba(31, 78, 140, 0.11);
-    --highlight: #b7791f;
-    --live: #2f8a4c;
-    --success: #2f7a3f;
-    --danger: #b0352b;
-    --shadow: 0 1px 2px rgba(60, 45, 10, 0.06), 0 12px 28px rgba(60, 45, 10, 0.12);
+    --bg: #ebe5d9;
+    --text: #18223a;
+    --muted: #5d5a52;
+    --border: rgba(24, 34, 58, 0.12);
+    --line: rgba(24, 34, 58, 0.3);
+    --accent: #1e2c4a;
+    --on-accent: #f3eee4;
+    --accent-soft: rgba(30, 44, 74, 0.08);
+    --surface-2: rgba(24, 34, 58, 0.045);
+    --glass: rgba(255, 255, 255, 0.46);
+    --glass-strong: rgba(255, 255, 255, 0.68);
+    --glass-edge: rgba(255, 255, 255, 0.75);
+    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(24, 34, 58, 0.04);
+    --shadow: 0 1px 2px rgba(24, 34, 58, 0.06), 0 10px 30px rgba(24, 34, 58, 0.08);
+    --shadow-lift: 0 2px 4px rgba(24, 34, 58, 0.06), 0 18px 40px rgba(24, 34, 58, 0.14);
+    --success: #2f6f3e;
+    --danger: #a8382d;
     --sun-display: none;
     --moon-display: block;
 
-    --radius: 18px;
+    --radius: 20px;
     --gap: 12px;
     --header-h: 64px;
     --speed: 0.12s;
-    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg: #0b1a2e;
-        --surface: #10243e;
-        --surface-2: #163050;
-        --text: #f3e7c9;
-        --muted: #a9b7cb;
-        --border: #23426a;
-        --line: #3c6290;
-        --accent: #f4c542;
-        --on-accent: #0b1a2e;
-        --accent-soft: rgba(244, 197, 66, 0.14);
-        --highlight: #f4c542;
-        --live: #7bd88f;
-        --success: #7bd88f;
-        --danger: #ff8a7a;
-        --shadow: 0 12px 28px rgba(0, 8, 20, 0.5);
+        --bg: #131c2c;
+        --text: #ece5d6;
+        --muted: #a5adba;
+        --border: rgba(236, 229, 214, 0.12);
+        --line: rgba(236, 229, 214, 0.3);
+        --accent: #e9e1d1;
+        --on-accent: #131c2c;
+        --accent-soft: rgba(233, 225, 209, 0.1);
+        --surface-2: rgba(236, 229, 214, 0.06);
+        --glass: rgba(255, 255, 255, 0.05);
+        --glass-strong: rgba(255, 255, 255, 0.09);
+        --glass-edge: rgba(255, 255, 255, 0.11);
+        --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.25);
+        --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.4);
+        --success: #8fd19e;
+        --danger: #ff8f80;
         --sun-display: block;
         --moon-display: none;
     }
@@ -57,23 +62,41 @@
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0b1a2e;
-    --surface: #10243e;
-    --surface-2: #163050;
-    --text: #f3e7c9;
-    --muted: #a9b7cb;
-    --border: #23426a;
-    --line: #3c6290;
-    --accent: #f4c542;
-    --on-accent: #0b1a2e;
-    --accent-soft: rgba(244, 197, 66, 0.14);
-    --highlight: #f4c542;
-    --live: #7bd88f;
-    --success: #7bd88f;
-    --danger: #ff8a7a;
-    --shadow: 0 12px 28px rgba(0, 8, 20, 0.5);
+    --bg: #131c2c;
+    --text: #ece5d6;
+    --muted: #a5adba;
+    --border: rgba(236, 229, 214, 0.12);
+    --line: rgba(236, 229, 214, 0.3);
+    --accent: #e9e1d1;
+    --on-accent: #131c2c;
+    --accent-soft: rgba(233, 225, 209, 0.1);
+    --surface-2: rgba(236, 229, 214, 0.06);
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-strong: rgba(255, 255, 255, 0.09);
+    --glass-edge: rgba(255, 255, 255, 0.11);
+    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.25);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.4);
+    --success: #8fd19e;
+    --danger: #ff8f80;
     --sun-display: block;
     --moon-display: none;
+}
+
+/* Devanagari must not be letter-spaced (it breaks the joined letters),
+   and it has no monospace face, so labels use the normal font. */
+:root[lang="ne"] {
+    --font-mono: var(--font-sans);
+}
+
+:root[lang="ne"] :is(.eyebrow, .section-label, .tile-label, .badge, .skill-tile h3, .tree-root small, .entry-date, .tags li) {
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Devanagari needs a little more size than Latin capitals to stay readable. */
+:root[lang="ne"] :is(.eyebrow, .section-label, .tile-label, .skill-tile h3) {
+    font-size: 0.84rem;
 }
 
 /* ==========================================================================
@@ -194,15 +217,16 @@ ol {
     top: 0;
     z-index: 50;
     background: var(--bg);
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
-    backdrop-filter: saturate(180%) blur(12px);
+    background: color-mix(in srgb, var(--bg) 62%, transparent);
+    -webkit-backdrop-filter: saturate(170%) blur(20px);
+    backdrop-filter: saturate(170%) blur(20px);
     border-bottom: 1px solid transparent;
     transition: border-color var(--speed) ease;
 }
 
 .site-header.is-scrolled {
-    border-bottom-color: var(--border);
+    border-bottom-color: var(--glass-edge);
+    box-shadow: var(--glass-shine);
 }
 
 .header-inner {
@@ -260,8 +284,8 @@ ol {
 
 .site-nav a.is-active {
     color: var(--text);
-    background: var(--surface);
-    box-shadow: inset 0 0 0 1px var(--border);
+    background: var(--glass-strong);
+    box-shadow: var(--glass-shine), inset 0 0 0 1px var(--glass-edge);
 }
 
 .header-actions {
@@ -273,9 +297,10 @@ ol {
 .lang-switch {
     display: inline-flex;
     padding: 3px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-edge);
     border-radius: 999px;
-    background: var(--surface);
+    background: var(--glass-strong);
+    box-shadow: var(--glass-shine);
 }
 
 .lang-switch a {
@@ -302,9 +327,10 @@ ol {
     width: 38px;
     height: 38px;
     padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
+    border: 1px solid var(--glass-edge);
+    border-radius: 12px;
+    background: var(--glass-strong);
+    box-shadow: var(--glass-shine);
     color: var(--text);
     cursor: pointer;
     transition: border-color var(--speed) ease, transform var(--speed) ease;
@@ -343,9 +369,10 @@ html:not(.js) .theme-toggle {
 .tile {
     position: relative;
     padding: clamp(1.1rem, 2.4vw, 1.5rem);
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-edge);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--glass);
+    box-shadow: var(--glass-shine), var(--shadow);
 }
 
 .bento {
@@ -399,33 +426,8 @@ html:not(.js) .theme-toggle {
 }
 
 .tile-accent {
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-    background:
-        radial-gradient(420px 180px at 100% 0%, var(--accent-soft), transparent 70%),
-        var(--surface);
-}
-
-.live-dot {
-    position: relative;
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--live);
-}
-
-.live-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--live);
-    animation: pulse 2s ease-out infinite;
-}
-
-@keyframes pulse {
-    from { transform: scale(1); opacity: 0.6; }
-    to { transform: scale(2.6); opacity: 0; }
+    background: var(--glass-strong);
+    box-shadow: var(--glass-shine), var(--shadow), inset 0 0 0 1px var(--accent-soft);
 }
 
 .badge {
@@ -469,9 +471,9 @@ html:not(.js) .theme-toggle {
 
 .chips li {
     padding: 0.3rem 0.7rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-edge);
     border-radius: 15px;
-    background: var(--surface-2);
+    background: var(--glass-strong);
     font-size: 0.88rem;
 }
 
@@ -535,38 +537,59 @@ html:not(.js) .theme-toggle {
 
 /* On wide screens the photo fills whatever height its row gets (the intro
    decides that); on narrow screens it is a square. */
-.tile-photo {
-    min-height: 220px;
-    padding: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% 30%, var(--accent-soft), transparent 70%),
-        var(--surface-2);
+.intro-top {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
 }
 
-.tile-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+.intro-top picture {
+    flex: none;
+}
+
+/* Small and round, sitting on the page colour so the cut-out blends in. */
+.avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
     object-fit: cover;
-    object-position: center 20%;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 1px var(--glass-edge), 0 0 0 5px var(--glass), var(--shadow);
+}
+
+.intro-top .eyebrow::before {
+    display: none;
 }
 
 .tile-now {
+    grid-row: span 2;
     display: flex;
     flex-direction: column;
     justify-content: center;
-}
-
-.tile-now {
+    gap: 0.2rem;
     color: inherit;
     text-decoration: none;
     transition: transform var(--speed) ease, border-color var(--speed) ease, box-shadow var(--speed) ease;
 }
 
 .tile-now .tile-label {
-    color: var(--live);
+    margin-bottom: 0.4rem;
+    color: var(--text);
+}
+
+.now-value {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.now-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
 }
 
 .tile-now .arrow {
@@ -576,8 +599,7 @@ html:not(.js) .theme-toggle {
 }
 
 .tile-now:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    box-shadow: var(--shadow);
+    box-shadow: var(--glass-shine), var(--shadow-lift);
     transform: translateY(-2px);
 }
 
@@ -602,9 +624,10 @@ html:not(.js) .theme-toggle {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.7rem 1.15rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-edge);
     border-radius: 999px;
-    background: var(--surface);
+    background: var(--glass-strong);
+    box-shadow: var(--glass-shine);
     color: var(--text);
     font: inherit;
     font-weight: 600;
@@ -707,17 +730,32 @@ html:not(.js) .theme-toggle {
     line-height: 1.5;
 }
 
-.status-summary .live-dot {
-    flex: none;
-    transform: translateY(-1px);
-}
-
 .tabs {
-    display: inline-flex;
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
     padding: 4px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-edge);
     border-radius: 999px;
     background: var(--surface-2);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.tabs::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: var(--glass-shine), 0 4px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.32s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.tabs[data-active="1"]::before {
+    transform: translateX(100%);
 }
 
 .tab {
@@ -738,8 +776,13 @@ html:not(.js) .theme-toggle {
     color: var(--text);
 }
 
+.tab {
+    position: relative;
+    z-index: 1;
+    justify-content: center;
+}
+
 .tab[aria-selected="true"] {
-    background: var(--accent);
     color: var(--on-accent);
 }
 
@@ -862,9 +905,17 @@ html:not(.js) .tab-panel + .tab-panel {
     text-align: center;
 }
 
-.tree-node.is-now {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    box-shadow: 0 0 0 3px var(--accent-soft);
+.tree-node.is-key {
+    border-color: var(--line);
+    box-shadow: var(--glass-shine), 0 0 0 3px var(--accent-soft);
+}
+
+.tree-node .icon,
+.badge .icon,
+.status-summary .icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
 }
 
 .tree-leaves {
@@ -1142,7 +1193,8 @@ textarea {
     padding: 0.7rem 0.9rem;
     border: 1px solid var(--border);
     border-radius: 12px;
-    background: var(--bg);
+    background: var(--glass-strong);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
     color: var(--text);
     font: inherit;
     transition: border-color var(--speed) ease, box-shadow var(--speed) ease;
@@ -1244,9 +1296,9 @@ textarea {
         grid-row: auto;
     }
 
-    .tile-photo {
-        aspect-ratio: 1;
-        min-height: 0;
+    .tile-now {
+        grid-column: 1 / -1;
+        grid-row: auto;
     }
 
     .grid-3 {
@@ -1276,8 +1328,11 @@ textarea {
         display: none;
         margin: 0;
         padding: 0.5rem 1rem 1rem;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--glass-edge);
         background: var(--bg);
+        background: color-mix(in srgb, var(--bg) 80%, transparent);
+        -webkit-backdrop-filter: saturate(170%) blur(20px);
+        backdrop-filter: saturate(170%) blur(20px);
         box-shadow: var(--shadow);
     }
 
@@ -1396,7 +1451,7 @@ textarea {
     }
 
     .lang-switch a {
-        padding: 0.4rem 0.5rem;
+        padding: 0.4rem 0.42rem;
     }
 
     .icon-btn {
@@ -1429,9 +1484,13 @@ textarea {
         width: 34px;
         height: 34px;
     }
+
+    .brand {
+        font-size: 0.9rem;
+    }
 }
 
-@media (max-width: 349px) {
+@media (max-width: 374px) {
     .brand > span:last-child {
         display: none;
     }
@@ -1448,8 +1507,8 @@ textarea {
         transition-duration: 0.01ms !important;
     }
 
-    .live-dot::after,
-    .js .tab-panel.is-active {
+    .js .tab-panel.is-active,
+    .tabs::before {
         animation: none;
     }
 }

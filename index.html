@@ -7,16 +7,16 @@
     <meta name="description" content="Pankaj Shrestha: computer engineer with hands-on experience in software development, AI-assisted applications and industrial network security.">
     <meta name="author" content="Pankaj Shrestha">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#efe4c6" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b1a2e" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ebe5d9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131c2c" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Pankaj Shrestha — Computer Engineering &amp; OT Security">
     <meta property="og:description" content="Pankaj Shrestha: computer engineer with hands-on experience in software development, AI-assisted applications and industrial network security.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a2e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Menlo,Consolas,monospace' font-size='28' font-weight='700' fill='%23f4c542'%3EPS%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131c2c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Menlo,Consolas,monospace' font-size='28' font-weight='700' fill='%23e9e1d1'%3EPS%3C/text%3E%3C/svg%3E">
     <script>
         /* Runs before first paint: picks theme and language so the page never flashes the wrong one. */
         (function () {
-            var d = document.documentElement, langs = ['en', 'de'], lang = null;
+            var d = document.documentElement, langs = ['en', 'de', 'ne'], lang = null;
             d.classList.add('js');
             try {
                 var theme = localStorage.getItem('theme');
@@ -40,9 +40,9 @@
         })();
     </script>
     <!-- Bump ?v= whenever these files change, so browsers never mix an old file with a new page. -->
-    <link rel="stylesheet" href="styles.css?v=6">
-    <script src="translations.js?v=6" defer></script>
-    <script src="script.js?v=6" defer></script>
+    <link rel="stylesheet" href="styles.css?v=7">
+    <script src="translations.js?v=7" defer></script>
+    <script src="script.js?v=7" defer></script>
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -55,6 +55,7 @@
         <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
         <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></g></symbol>
+        <symbol id="i-grad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15"/></g></symbol>
         <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
         <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></g></symbol>
     </svg>
@@ -83,6 +84,7 @@
                 <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
                     <a href="?lang=en" hreflang="en" lang="en" data-set-lang="en" aria-current="true">EN</a>
                     <a href="?lang=de" hreflang="de" lang="de" data-set-lang="de">DE</a>
+                    <a href="?lang=ne" hreflang="ne" lang="ne" data-set-lang="ne" title="नेपाली">NE</a>
                 </div>
                 <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
                     <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -99,25 +101,26 @@
         <!-- ============================== Profile ============================== -->
         <section class="bento hero" aria-labelledby="hero-title">
             <div class="tile tile-intro">
-                <p class="eyebrow" data-i18n="hero.eyebrow">Computer Engineering · OT Security · Cologne</p>
+                <div class="intro-top">
+                    <picture>
+                        <source srcset="assets/pankaj-avatar.webp?v=7" type="image/webp">
+                        <img class="avatar" src="assets/pankaj-avatar.png?v=7" width="64" height="64" alt="Portrait of Pankaj Shrestha" data-i18n-attr="alt:hero.photoAlt">
+                    </picture>
+                    <p class="eyebrow" data-i18n="hero.eyebrow">Computer Engineering · OT Security · Cologne</p>
+                </div>
                 <h1 id="hero-title" data-i18n="hero.title">Hi, I'm Pankaj Shrestha.</h1>
-                <p class="lead" data-i18n="hero.lead">Computer engineer with hands-on experience in software development, AI-assisted applications and industrial network security. Bachelor's thesis student in the Cybersecurity / OT Security team of the Process Control Lab (TH Köln), focusing on penetration testing of PROFINET-over-APL networks.</p>
+                <p class="lead" data-i18n="hero.lead">Computer engineer (B.Sc., TH Köln) with hands-on experience in software development, AI-assisted applications and industrial network security. I wrote my bachelor's thesis in the Cybersecurity / OT Security team of the Process Control Lab (TH Köln) on penetration testing of PROFINET-over-APL networks.</p>
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="#experience" data-i18n="hero.ctaExperience">View experience</a>
                     <a class="btn" href="#contact" data-i18n="hero.ctaContact">Get in touch</a>
                 </div>
             </div>
 
-            <div class="tile tile-photo hero-photo">
-                <picture>
-                    <source srcset="assets/pankaj-shrestha.webp" type="image/webp">
-                    <img src="assets/pankaj-shrestha.png" width="256" height="256" alt="Portrait of Pankaj Shrestha" data-i18n-attr="alt:hero.photoAlt" fetchpriority="high">
-                </picture>
-            </div>
-
             <a class="tile tile-now" href="#status">
-                <p class="tile-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.nowLabel">Now</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
-                <p class="tile-value" data-i18n="hero.nowValue">Bachelor's thesis · OT Security, PLT Lab TH Köln</p>
+                <p class="tile-label"><svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg><span data-i18n="hero.nowLabel">Status</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+                <p class="now-value" data-i18n="hero.nowValue">Graduated</p>
+                <p class="now-meta" data-i18n="hero.nowDegree">B.Sc. Computer Engineering · TH Köln</p>
+                <p class="now-meta" data-i18n="hero.nowDate">November 2026</p>
             </a>
 
             <div class="tile tile-fact">
@@ -125,12 +128,12 @@
                 <p class="tile-value" data-i18n="hero.basedValue">Cologne, Germany</p>
             </div>
             <div class="tile tile-fact">
-                <p class="tile-label" data-i18n="hero.studyLabel">Studies</p>
-                <p class="tile-value" data-i18n="hero.studyValue">B.Sc. Computer Engineering, TH Köln</p>
+                <p class="tile-label" data-i18n="hero.focusLabel">Focus</p>
+                <p class="tile-value" data-i18n="hero.focusValue">OT security · Software · AI</p>
             </div>
             <div class="tile tile-fact">
-                <p class="tile-label" data-i18n="hero.gradLabel">Graduation</p>
-                <p class="tile-value" data-i18n="hero.gradValue">November 2026</p>
+                <p class="tile-label" data-i18n="hero.langLabel">Languages</p>
+                <p class="tile-value" data-i18n="hero.langValue">German · English · Nepali</p>
             </div>
             <div class="tile tile-fact">
                 <p class="tile-label" data-i18n="hero.linksLabel">Find me on</p>
@@ -158,10 +161,10 @@
             <div class="tile status-tile">
                 <div class="status-bar">
                     <p class="status-summary">
-                        <span class="live-dot" aria-hidden="true"></span>
-                        <span data-i18n="status.summary">Bachelor's thesis on OT security in the Process Control Lab at TH Köln · B.Sc. Computer Engineering, graduation November 2026</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg>
+                        <span data-i18n="status.summary">Graduated in November 2026 with a B.Sc. in Computer Engineering from TH Köln. Bachelor's thesis: penetration testing of PROFINET-over-APL networks in the Process Control Lab.</span>
                     </p>
-                    <div class="tabs" role="tablist" aria-label="Choose a side" data-i18n-attr="aria-label:status.tablist">
+                    <div class="tabs" data-active="0" role="tablist" aria-label="Choose a side" data-i18n-attr="aria-label:status.tablist">
                         <button class="tab" type="button" role="tab" id="tab-cyber" aria-selected="true" aria-controls="panel-cyber" data-tab>
                             <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
                             <span data-i18n="status.tabCyber">Cybersecurity side</span>
@@ -184,7 +187,7 @@
                         </p>
                         <ul class="tree-branches">
                             <li>
-                                <p class="tree-node is-now"><span class="live-dot" aria-hidden="true"></span><span data-i18n="tree.cyber.thesis">Now: bachelor's thesis</span></p>
+                                <p class="tree-node is-key"><svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg><span data-i18n="tree.cyber.thesis">Bachelor's thesis · 2026</span></p>
                                 <ul class="tree-leaves">
                                     <li data-i18n="tree.cyber.thesis1">Grey-box pentesting of PROFINET over APL</li>
                                     <li data-i18n="tree.cyber.thesis2">Traffic analysis with Wireshark (PROFINET DCP/RT)</li>
@@ -197,7 +200,7 @@
                                 <ul class="tree-leaves">
                                     <li data-i18n="tree.cyber.standards1">NOA (NAMUR Open Architecture) and IT/OT integration</li>
                                     <li>PI Security Design Guideline vs. NAMUR AK 4.18.3</li>
-                                    <li>PROFINET specification v2.5</li>
+                                    <li data-i18n="tree.cyber.standards3">PROFINET specification v2.5</li>
                                     <li data-i18n="tree.cyber.standards4">Cyber Resilience Act requirements</li>
                                 </ul>
                             </li>
@@ -266,8 +269,8 @@
             <div class="bento">
                 <article class="tile exp-card span-4">
                     <div class="entry-head">
-                        <span class="badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="exp.current">Current</span></span>
-                        <p class="entry-date" data-i18n="exp.plt.date">Feb 2026 – present</p>
+                        <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg><span data-i18n="exp.thesisBadge">Bachelor's thesis</span></span>
+                        <p class="entry-date" data-i18n="exp.plt.date">Feb 2026 – Nov 2026</p>
                     </div>
                     <h3 data-i18n="exp.plt.role">Student Assistant / Bachelor's Thesis — Cybersecurity / OT Security Team, PLT Lab (Process Control Engineering)</h3>
                     <p class="entry-org">Technische Hochschule Köln</p>
@@ -466,7 +469,7 @@
                     </ul>
                 </div>
                 <div class="tile skill-tile span-2">
-                    <h3>Tools &amp; DevOps</h3>
+                    <h3 data-i18n="skills.tools">Tools &amp; DevOps</h3>
                     <ul class="chips">
                         <li>Docker</li>
                         <li>GitHub Actions (CI/CD)</li>

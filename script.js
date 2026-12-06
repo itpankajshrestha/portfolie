@@ -199,6 +199,8 @@
             var panel = document.getElementById(t.getAttribute('aria-controls'));
             if (panel) panel.classList.toggle('is-active', selected);
         });
+        // Slides the pill behind the tabs (see .tabs::before).
+        if (tab.parentNode) tab.parentNode.setAttribute('data-active', String(tabs.indexOf(tab)));
         if (focus) tab.focus();
     }
 
