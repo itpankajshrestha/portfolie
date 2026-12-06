@@ -187,6 +187,36 @@
         });
     }
 
+    /* ---------- Status tabs (Cybersecurity side / Software side) ---------- */
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][data-tab]'));
+
+    function selectTab(tab, focus) {
+        tabs.forEach(function (t) {
+            var selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.tabIndex = selected ? 0 : -1;
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.classList.toggle('is-active', selected);
+        });
+        if (focus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { selectTab(tab); });
+        tab.addEventListener('keydown', function (event) {
+            var next = null;
+            if (event.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+            else if (event.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+            else if (event.key === 'Home') next = tabs[0];
+            else if (event.key === 'End') next = tabs[tabs.length - 1];
+            if (next) {
+                event.preventDefault();
+                selectTab(next, true);
+            }
+        });
+    });
+
     /* ---------- Contact form (Formspree, without leaving the page) ---------- */
 
     var form = document.querySelector('[data-contact-form]');

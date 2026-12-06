@@ -7,12 +7,12 @@
     <meta name="description" content="Pankaj Shrestha: computer engineer with hands-on experience in software development, AI-assisted applications and industrial network security.">
     <meta name="author" content="Pankaj Shrestha">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#efe4c6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1a2e" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Pankaj Shrestha — Computer Engineering &amp; OT Security">
     <meta property="og:description" content="Pankaj Shrestha: computer engineer with hands-on experience in software development, AI-assisted applications and industrial network security.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Menlo,Consolas,monospace' font-size='28' font-weight='700' fill='%23ffffff'%3EPS%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a2e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Menlo,Consolas,monospace' font-size='28' font-weight='700' fill='%23f4c542'%3EPS%3C/text%3E%3C/svg%3E">
     <script>
         /* Runs before first paint: picks theme and language so the page never flashes the wrong one. */
         (function () {
@@ -40,9 +40,9 @@
         })();
     </script>
     <!-- Bump ?v= whenever these files change, so browsers never mix an old file with a new page. -->
-    <link rel="stylesheet" href="styles.css?v=5">
-    <script src="translations.js?v=5" defer></script>
-    <script src="script.js?v=5" defer></script>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script src="translations.js?v=6" defer></script>
+    <script src="script.js?v=6" defer></script>
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -53,6 +53,8 @@
         <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></g></symbol>
         <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
         <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></g></symbol>
     </svg>
@@ -68,6 +70,7 @@
 
             <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
                 <ul>
+                    <li><a href="#status" data-i18n="nav.status">Status</a></li>
                     <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
                     <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
                     <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
@@ -112,10 +115,10 @@
                 </picture>
             </div>
 
-            <div class="tile tile-now">
-                <p class="tile-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.nowLabel">Now</span></p>
+            <a class="tile tile-now" href="#status">
+                <p class="tile-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.nowLabel">Now</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
                 <p class="tile-value" data-i18n="hero.nowValue">Bachelor's thesis · OT Security, PLT Lab TH Köln</p>
-            </div>
+            </a>
 
             <div class="tile tile-fact">
                 <p class="tile-label" data-i18n="hero.basedLabel">Based in</p>
@@ -146,10 +149,118 @@
             </div>
         </section>
 
+        <!-- ============================== Current status ============================== -->
+        <section class="section" id="status" aria-labelledby="status-title">
+            <header class="section-head">
+                <p class="section-label" data-index="01" data-i18n="status.label">Status</p>
+                <h2 class="section-title" id="status-title" data-i18n="status.title">Where I'm at right now</h2>
+            </header>
+            <div class="tile status-tile">
+                <div class="status-bar">
+                    <p class="status-summary">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span data-i18n="status.summary">Bachelor's thesis on OT security in the Process Control Lab at TH Köln · B.Sc. Computer Engineering, graduation November 2026</span>
+                    </p>
+                    <div class="tabs" role="tablist" aria-label="Choose a side" data-i18n-attr="aria-label:status.tablist">
+                        <button class="tab" type="button" role="tab" id="tab-cyber" aria-selected="true" aria-controls="panel-cyber" data-tab>
+                            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                            <span data-i18n="status.tabCyber">Cybersecurity side</span>
+                        </button>
+                        <button class="tab" type="button" role="tab" id="tab-software" aria-selected="false" aria-controls="panel-software" tabindex="-1" data-tab>
+                            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                            <span data-i18n="status.tabSoftware">Software side</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tab-panel is-active" role="tabpanel" id="panel-cyber" aria-labelledby="tab-cyber" tabindex="0">
+                    <div class="tree">
+                        <p class="tree-root">
+                            <svg class="icon icon-lg" aria-hidden="true"><use href="#i-shield"/></svg>
+                            <span>
+                                <strong data-i18n="status.tabCyber">Cybersecurity side</strong>
+                                <small data-i18n="tree.cyber.sub">OT security · PLT Lab, TH Köln</small>
+                            </span>
+                        </p>
+                        <ul class="tree-branches">
+                            <li>
+                                <p class="tree-node is-now"><span class="live-dot" aria-hidden="true"></span><span data-i18n="tree.cyber.thesis">Now: bachelor's thesis</span></p>
+                                <ul class="tree-leaves">
+                                    <li data-i18n="tree.cyber.thesis1">Grey-box pentesting of PROFINET over APL</li>
+                                    <li data-i18n="tree.cyber.thesis2">Traffic analysis with Wireshark (PROFINET DCP/RT)</li>
+                                    <li data-i18n="tree.cyber.thesis3">BSI threat scenarios mapped onto the test topology</li>
+                                    <li data-i18n="tree.cyber.thesis4">Firewall boundary tests (ICMP, HTTPS) with Moxa EDR</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p class="tree-node" data-i18n="tree.cyber.standards">OT architecture &amp; standards</p>
+                                <ul class="tree-leaves">
+                                    <li data-i18n="tree.cyber.standards1">NOA (NAMUR Open Architecture) and IT/OT integration</li>
+                                    <li>PI Security Design Guideline vs. NAMUR AK 4.18.3</li>
+                                    <li>PROFINET specification v2.5</li>
+                                    <li data-i18n="tree.cyber.standards4">Cyber Resilience Act requirements</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p class="tree-node" data-i18n="tree.cyber.tools">Tools &amp; certificates</p>
+                                <ul class="tree-leaves">
+                                    <li>Kali Linux · Wireshark</li>
+                                    <li>Fortigate · Moxa EDR</li>
+                                    <li>Fortinet Certified Fundamentals — Cybersecurity (2026)</li>
+                                    <li>Cisco Cybersecurity Essentials (2023)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-panel" role="tabpanel" id="panel-software" aria-labelledby="tab-software" tabindex="0">
+                    <div class="tree">
+                        <p class="tree-root">
+                            <svg class="icon icon-lg" aria-hidden="true"><use href="#i-code"/></svg>
+                            <span>
+                                <strong data-i18n="status.tabSoftware">Software side</strong>
+                                <small data-i18n="tree.sw.sub">Java · Python · AI</small>
+                            </span>
+                        </p>
+                        <ul class="tree-branches">
+                            <li>
+                                <p class="tree-node" data-i18n="tree.sw.ai">AI &amp; backend · TÜV Rheinland</p>
+                                <ul class="tree-leaves">
+                                    <li data-i18n="tree.sw.ai1">Python backend that extracts data fields from PDFs</li>
+                                    <li>Azure Document Intelligence + OpenAI API</li>
+                                    <li data-i18n="tree.sw.ai3">AI prototypes for symbol recognition in architectural drawings</li>
+                                    <li data-i18n="tree.sw.ai4">CI/CD with GitHub Actions</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p class="tree-node" data-i18n="tree.sw.projects">Projects</p>
+                                <ul class="tree-leaves">
+                                    <li data-i18n="tree.sw.projects1">PDF OCR Converter — FastAPI, Tesseract, Docker</li>
+                                    <li>Mini Task Logger — Vue 3, IndexedDB</li>
+                                    <li data-i18n="tree.sw.projects3">OpenPDF — FastAPI, Nuxt (in progress)</li>
+                                    <li data-i18n="tree.sw.projects4">Java &amp; mobile: bank system, weather app, Flutter app</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p class="tree-node" data-i18n="tree.sw.stack">Stack &amp; certificates</p>
+                                <ul class="tree-leaves">
+                                    <li>Java (Maven, JUnit, REST, SOAP) · Python</li>
+                                    <li>Spring Boot · Nuxt.js · Flutter</li>
+                                    <li>Docker · Git · GitHub Actions</li>
+                                    <li>PCEP Python (2025) · OCI AI Foundations (2025)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ============================== Experience ============================== -->
         <section class="section" id="experience" aria-labelledby="experience-title">
             <header class="section-head">
-                <p class="section-label" data-index="01" data-i18n="exp.label">Experience</p>
+                <p class="section-label" data-index="02" data-i18n="exp.label">Experience</p>
                 <h2 class="section-title" id="experience-title" data-i18n="exp.title">Where I've worked</h2>
             </header>
             <div class="bento">
@@ -214,7 +325,7 @@
         <!-- ============================== Projects ============================== -->
         <section class="section" id="projects" aria-labelledby="projects-title">
             <header class="section-head">
-                <p class="section-label" data-index="02" data-i18n="projects.label">Projects</p>
+                <p class="section-label" data-index="03" data-i18n="projects.label">Projects</p>
                 <h2 class="section-title" id="projects-title" data-i18n="projects.title">Things I built</h2>
             </header>
             <ul class="grid-3">
@@ -313,7 +424,7 @@
         <!-- ============================== Skills ============================== -->
         <section class="section" id="skills" aria-labelledby="skills-title">
             <header class="section-head">
-                <p class="section-label" data-index="03" data-i18n="skills.label">Skills</p>
+                <p class="section-label" data-index="04" data-i18n="skills.label">Skills</p>
                 <h2 class="section-title" id="skills-title" data-i18n="skills.title">What I work with</h2>
             </header>
             <div class="bento bento-dense">
@@ -406,7 +517,7 @@
         <!-- ============================== Certificates & interests ============================== -->
         <section class="section" id="certificates" aria-labelledby="certificates-title">
             <header class="section-head">
-                <p class="section-label" data-index="04" data-i18n="certs.label">Certificates</p>
+                <p class="section-label" data-index="05" data-i18n="certs.label">Certificates</p>
                 <h2 class="section-title" id="certificates-title" data-i18n="certs.title">Certificates &amp; interests</h2>
             </header>
             <ul class="grid-3">
@@ -451,7 +562,7 @@
         <!-- ============================== Contact ============================== -->
         <section class="section" id="contact" aria-labelledby="contact-title">
             <header class="section-head">
-                <p class="section-label" data-index="05" data-i18n="contact.label">Contact</p>
+                <p class="section-label" data-index="06" data-i18n="contact.label">Contact</p>
                 <h2 class="section-title" id="contact-title" data-i18n="contact.title">Let's talk</h2>
             </header>
             <div class="bento">

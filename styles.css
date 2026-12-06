@@ -2,20 +2,25 @@
    Tokens — light by default, dark from the system setting or the toggle.
    ========================================================================== */
 
+/* "Paper": old yellowed paper with navy ink (default when the system is light).
+   "Midnight": deep navy blue with amber (default when the system is dark). */
 :root {
     color-scheme: light;
-    --bg: #f4f4f1;
-    --surface: #ffffff;
-    --surface-2: #f0f0ec;
-    --text: #17181c;
-    --muted: #5b5e66;
-    --border: #e2e2dd;
-    --accent: #2f5bea;
-    --accent-soft: rgba(47, 91, 234, 0.1);
-    --live: #16a34a;
-    --success: #17804a;
-    --danger: #c0362c;
-    --shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 12px 28px rgba(20, 20, 30, 0.08);
+    --bg: #efe4c6;
+    --surface: #f8f0dc;
+    --surface-2: #ebdeba;
+    --text: #1b2a4a;
+    --muted: #5e5848;
+    --border: #d8c798;
+    --line: #b9a26a;
+    --accent: #1f4e8c;
+    --on-accent: #f8f0dc;
+    --accent-soft: rgba(31, 78, 140, 0.11);
+    --highlight: #b7791f;
+    --live: #2f8a4c;
+    --success: #2f7a3f;
+    --danger: #b0352b;
+    --shadow: 0 1px 2px rgba(60, 45, 10, 0.06), 0 12px 28px rgba(60, 45, 10, 0.12);
     --sun-display: none;
     --moon-display: block;
 
@@ -30,18 +35,21 @@
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg: #0b0d11;
-        --surface: #13161c;
-        --surface-2: #1a1e26;
-        --text: #e8eaef;
-        --muted: #9aa0ac;
-        --border: #242832;
-        --accent: #8eabff;
-        --accent-soft: rgba(142, 171, 255, 0.14);
-        --live: #4ade80;
-        --success: #4cc38a;
-        --danger: #ff7b72;
-        --shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        --bg: #0b1a2e;
+        --surface: #10243e;
+        --surface-2: #163050;
+        --text: #f3e7c9;
+        --muted: #a9b7cb;
+        --border: #23426a;
+        --line: #3c6290;
+        --accent: #f4c542;
+        --on-accent: #0b1a2e;
+        --accent-soft: rgba(244, 197, 66, 0.14);
+        --highlight: #f4c542;
+        --live: #7bd88f;
+        --success: #7bd88f;
+        --danger: #ff8a7a;
+        --shadow: 0 12px 28px rgba(0, 8, 20, 0.5);
         --sun-display: block;
         --moon-display: none;
     }
@@ -49,18 +57,21 @@
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0b0d11;
-    --surface: #13161c;
-    --surface-2: #1a1e26;
-    --text: #e8eaef;
-    --muted: #9aa0ac;
-    --border: #242832;
-    --accent: #8eabff;
-    --accent-soft: rgba(142, 171, 255, 0.14);
-    --live: #4ade80;
-    --success: #4cc38a;
-    --danger: #ff7b72;
-    --shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    --bg: #0b1a2e;
+    --surface: #10243e;
+    --surface-2: #163050;
+    --text: #f3e7c9;
+    --muted: #a9b7cb;
+    --border: #23426a;
+    --line: #3c6290;
+    --accent: #f4c542;
+    --on-accent: #0b1a2e;
+    --accent-soft: rgba(244, 197, 66, 0.14);
+    --highlight: #f4c542;
+    --live: #7bd88f;
+    --success: #7bd88f;
+    --danger: #ff8a7a;
+    --shadow: 0 12px 28px rgba(0, 8, 20, 0.5);
     --sun-display: block;
     --moon-display: none;
 }
@@ -218,8 +229,8 @@ ol {
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: var(--text);
-    color: var(--bg);
+    background: var(--accent);
+    color: var(--on-accent);
     font: 700 0.78rem/1 var(--font-mono);
 }
 
@@ -281,8 +292,8 @@ ol {
 }
 
 .lang-switch a[aria-current="true"] {
-    background: var(--text);
-    color: var(--bg);
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 .icon-btn {
@@ -548,8 +559,31 @@ html:not(.js) .theme-toggle {
     justify-content: center;
 }
 
+.tile-now {
+    color: inherit;
+    text-decoration: none;
+    transition: transform var(--speed) ease, border-color var(--speed) ease, box-shadow var(--speed) ease;
+}
+
 .tile-now .tile-label {
     color: var(--live);
+}
+
+.tile-now .arrow {
+    margin-left: auto;
+    color: var(--muted);
+    transition: transform var(--speed) ease, color var(--speed) ease;
+}
+
+.tile-now:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.tile-now:hover .arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
 }
 
 .socials {
@@ -590,13 +624,13 @@ html:not(.js) .theme-toggle {
 }
 
 .btn-primary {
-    border-color: var(--text);
-    background: var(--text);
-    color: var(--bg);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 .btn-primary:hover {
-    border-color: var(--text);
+    border-color: var(--accent);
     opacity: 0.88;
 }
 
@@ -646,6 +680,235 @@ html:not(.js) .theme-toggle {
 .section-intro {
     margin: 0;
     color: var(--muted);
+}
+
+/* Current status: tabs + tree diagram */
+
+.status-tile {
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.5rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.status-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    max-width: 40rem;
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.status-summary .live-dot {
+    flex: none;
+    transform: translateY(-1px);
+}
+
+.tabs {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+}
+
+.tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 0.9rem/1.2 var(--font-sans);
+    cursor: pointer;
+    transition: background-color var(--speed) ease, color var(--speed) ease;
+}
+
+.tab:hover {
+    color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Without JavaScript both trees are shown, one after the other. */
+html:not(.js) .tabs {
+    display: none;
+}
+
+html:not(.js) .tab-panel + .tab-panel {
+    margin-top: 2.5rem;
+}
+
+.js .tab-panel:not(.is-active) {
+    display: none;
+}
+
+.js .tab-panel.is-active {
+    animation: panel-in 0.18s ease-out;
+}
+
+@keyframes panel-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+.tab-panel:focus-visible {
+    outline-offset: 6px;
+}
+
+/* The tree: root on top, three branches, leaves under each branch. */
+.tree {
+    --n: 3;
+    --drop: 24px;
+    --tree-gap: 1rem;
+    display: grid;
+    justify-items: center;
+}
+
+.tree-root {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.8rem 1.25rem;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow);
+}
+
+.tree-root strong {
+    display: block;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.tree-root small {
+    display: block;
+    margin-top: 0.15rem;
+    opacity: 0.8;
+    font: 500 0.74rem/1.3 var(--font-mono);
+    letter-spacing: 0.03em;
+}
+
+.tree-root::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: var(--drop);
+    border-left: 2px solid var(--line);
+}
+
+.tree-branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--tree-gap);
+    width: 100%;
+    margin-top: var(--drop);
+    padding-top: var(--drop);
+}
+
+/* Horizontal bar joining the branch stems, from the first column's centre to the last one's. */
+.tree-branches::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc((100% - (var(--n) - 1) * var(--tree-gap)) / (2 * var(--n)));
+    right: calc((100% - (var(--n) - 1) * var(--tree-gap)) / (2 * var(--n)));
+    border-top: 2px solid var(--line);
+}
+
+.tree-branches > li {
+    position: relative;
+}
+
+.tree-branches > li::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--drop));
+    left: 50%;
+    height: var(--drop);
+    border-left: 2px solid var(--line);
+}
+
+.tree-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-weight: 650;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.tree-node.is-now {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tree-leaves {
+    margin: 0 0 0 1rem;
+}
+
+.tree-leaves li {
+    position: relative;
+    padding: 0.45rem 0 0.15rem 1.55rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+/* └ and ├ connectors */
+.tree-leaves li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0.4rem;
+    width: 0.85rem;
+    height: 1.2rem;
+    border-left: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    border-bottom-left-radius: 8px;
+}
+
+.tree-leaves li::after {
+    content: "";
+    position: absolute;
+    top: 1.2rem;
+    bottom: -0.3rem;
+    left: 0.4rem;
+    border-left: 2px solid var(--line);
+}
+
+.tree-leaves li:last-child::after {
+    display: none;
+}
+
+:root[lang="de"] .tree-leaves li,
+:root[lang="de"] .status-summary {
+    -webkit-hyphens: auto;
+    hyphens: auto;
 }
 
 /* Experience */
@@ -1051,6 +1314,74 @@ textarea {
 }
 
 @media (max-width: 760px) {
+    .tree {
+        --drop: 14px;
+        justify-items: start;
+    }
+
+    .tree-root::after {
+        left: 1.25rem;
+    }
+
+    .tree-branches {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding-top: 0;
+    }
+
+    .tree-branches::before {
+        display: none;
+    }
+
+    .tree-branches > li {
+        padding: 0.4rem 0 0.4rem 2.3rem;
+    }
+
+    .tree-branches > li::before {
+        top: 0;
+        left: 1.25rem;
+        width: 1.05rem;
+        height: 1.75rem;
+        border-bottom: 2px solid var(--line);
+        border-bottom-left-radius: 10px;
+    }
+
+    .tree-branches > li::after {
+        content: "";
+        position: absolute;
+        top: 1.75rem;
+        bottom: 0;
+        left: 1.25rem;
+        border-left: 2px solid var(--line);
+    }
+
+    .tree-branches > li:last-child::after {
+        display: none;
+    }
+
+    .tree-node {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .tabs {
+        width: 100%;
+    }
+
+    .tab {
+        flex: 1;
+        justify-content: center;
+        padding-inline: 0.5rem;
+        font-size: 0.86rem;
+        white-space: nowrap;
+    }
+
+    .tab .icon {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
     .header-inner {
         gap: 0.5rem;
     }
@@ -1117,7 +1448,8 @@ textarea {
         transition-duration: 0.01ms !important;
     }
 
-    .live-dot::after {
+    .live-dot::after,
+    .js .tab-panel.is-active {
         animation: none;
     }
 }
