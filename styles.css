@@ -2,26 +2,27 @@
    Tokens — light by default, dark from the system setting or the toggle.
    ========================================================================== */
 
-/* Two flat colours, no gradients: modern beige, and its opposite, navy.
-   Surfaces are "liquid glass": translucent layers with a bright top edge.
-   Beige is used when the system is light, navy when it is dark; the toggle overrides. */
+/* Light: old yellowed paper with navy ink. Dark: its opposite, navy with paper-coloured text.
+   Both sit on a dotted-paper background. Surfaces are "liquid glass": slightly
+   see-through sheets with a bright top edge. */
 :root {
     color-scheme: light;
-    --bg: #ebe5d9;
-    --text: #18223a;
-    --muted: #5d5a52;
-    --border: rgba(24, 34, 58, 0.12);
-    --line: rgba(24, 34, 58, 0.3);
-    --accent: #1e2c4a;
-    --on-accent: #f3eee4;
-    --accent-soft: rgba(30, 44, 74, 0.08);
-    --surface-2: rgba(24, 34, 58, 0.045);
-    --glass: rgba(255, 255, 255, 0.46);
-    --glass-strong: rgba(255, 255, 255, 0.68);
-    --glass-edge: rgba(255, 255, 255, 0.75);
-    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(24, 34, 58, 0.04);
-    --shadow: 0 1px 2px rgba(24, 34, 58, 0.06), 0 10px 30px rgba(24, 34, 58, 0.08);
-    --shadow-lift: 0 2px 4px rgba(24, 34, 58, 0.06), 0 18px 40px rgba(24, 34, 58, 0.14);
+    --bg: #ecdfbf;
+    --dot: rgba(110, 85, 40, 0.24);
+    --text: #1f2a44;
+    --muted: #63573d;
+    --border: #cdb88a;
+    --line: #a89064;
+    --accent: #1f3054;
+    --on-accent: #f7eed8;
+    --accent-soft: rgba(31, 48, 84, 0.09);
+    --surface-2: rgba(110, 85, 40, 0.07);
+    --glass: rgba(248, 240, 218, 0.86);
+    --glass-strong: rgba(251, 245, 228, 0.94);
+    --glass-edge: #cbb685;
+    --glass-shine: inset 0 1px 0 rgba(255, 252, 240, 0.85), inset 0 -1px 0 rgba(110, 85, 40, 0.06);
+    --shadow: 0 1px 2px rgba(90, 65, 20, 0.08), 0 8px 22px rgba(90, 65, 20, 0.1);
+    --shadow-lift: 0 2px 4px rgba(90, 65, 20, 0.1), 0 16px 34px rgba(90, 65, 20, 0.16);
     --success: #2f6f3e;
     --danger: #a8382d;
     --sun-display: none;
@@ -39,18 +40,19 @@
     :root:not([data-theme="light"]) {
         color-scheme: dark;
         --bg: #131c2c;
+        --dot: rgba(236, 229, 214, 0.1);
         --text: #ece5d6;
         --muted: #a5adba;
-        --border: rgba(236, 229, 214, 0.12);
-        --line: rgba(236, 229, 214, 0.3);
+        --border: rgba(236, 229, 214, 0.16);
+        --line: rgba(236, 229, 214, 0.32);
         --accent: #e9e1d1;
         --on-accent: #131c2c;
         --accent-soft: rgba(233, 225, 209, 0.1);
         --surface-2: rgba(236, 229, 214, 0.06);
-        --glass: rgba(255, 255, 255, 0.05);
-        --glass-strong: rgba(255, 255, 255, 0.09);
-        --glass-edge: rgba(255, 255, 255, 0.11);
-        --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+        --glass: rgba(30, 42, 62, 0.82);
+        --glass-strong: rgba(38, 52, 76, 0.9);
+        --glass-edge: rgba(236, 229, 214, 0.14);
+        --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.25);
         --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.4);
         --success: #8fd19e;
@@ -63,18 +65,19 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #131c2c;
+    --dot: rgba(236, 229, 214, 0.1);
     --text: #ece5d6;
     --muted: #a5adba;
-    --border: rgba(236, 229, 214, 0.12);
-    --line: rgba(236, 229, 214, 0.3);
+    --border: rgba(236, 229, 214, 0.16);
+    --line: rgba(236, 229, 214, 0.32);
     --accent: #e9e1d1;
     --on-accent: #131c2c;
     --accent-soft: rgba(233, 225, 209, 0.1);
     --surface-2: rgba(236, 229, 214, 0.06);
-    --glass: rgba(255, 255, 255, 0.05);
-    --glass-strong: rgba(255, 255, 255, 0.09);
-    --glass-edge: rgba(255, 255, 255, 0.11);
-    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    --glass: rgba(30, 42, 62, 0.82);
+    --glass-strong: rgba(38, 52, 76, 0.9);
+    --glass-edge: rgba(236, 229, 214, 0.14);
+    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.25);
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.4);
     --success: #8fd19e;
@@ -117,7 +120,10 @@ html {
 
 body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px);
+    background-size: 20px 20px;
+    background-position: 10px 10px;
     color: var(--text);
     font: 16px/1.6 var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -1117,6 +1123,10 @@ html:not(.js) .tab-panel + .tab-panel {
     flex-direction: column;
 }
 
+.grid-3 > .interests-tile {
+    grid-column: span 2;
+}
+
 .cert-tile .icon {
     margin-bottom: 0.8rem;
     color: var(--accent);
@@ -1368,7 +1378,7 @@ textarea {
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
     .tree {
         --drop: 14px;
         justify-items: start;
@@ -1467,6 +1477,10 @@ textarea {
 
     .grid-3 {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid-3 > .interests-tile {
+        grid-column: auto;
     }
 
     /* Single column for content tiles, but keep small facts side by side. */
